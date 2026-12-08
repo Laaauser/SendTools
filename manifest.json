@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "SendTools",
+  "version": "3.5.16",
+  "description": "SendTools: Enter finaliza formulários de campos dinâmicos.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "action": {
+    "default_title": "Abrir SendTools",
+    "default_icon": {
+      "16": "pasta.png",
+      "48": "pasta.png",
+      "128": "pasta.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-sendtools-panel": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Abrir ou fechar SendTools"
+    }
+  },
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "floating-panel.js",
+        "insert-content.js",
+        "shortcut-content.js",
+        "sidebar.html",
+        "sidebar.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}
